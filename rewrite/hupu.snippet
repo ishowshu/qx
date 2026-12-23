@@ -18,7 +18,7 @@
 # 我的页面vip推广
 ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more url jsonjq-response-body del(.result.inviteInfo, .result.vipInfo)
 # 推荐页横幅广告
-^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList url jsonjq-response-body .result.topBanner = []
+^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList url jsonjq-response-body .result.topBanner = [] | .result.data |= map(select(.type == "mt"))
 # 专区顶部横幅
 ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/topics\/\d url jsonjq-response-body .data.topicResources = []
 # 专区推荐tab
