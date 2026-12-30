@@ -73,7 +73,7 @@ user-agent, %E9%97%B2%E9%B1%BC*, reject
 ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/ url script-response-body https://github.com/ishowshu/qx/raw/refs/heads/main/script/goofish.js
 # 搜索结果信息流广告
 #^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/ url script-response-body https://github.com/ishowshu/qx/raw/refs/heads/main/script/goofish.js
-^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/ url jsonjq-response-body .data.resultList |= map(select((.data.template.name // "") | test("search_item")))
+^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/ url jsonjq-response-body .data.resultList |= map(select((.data.template.name // "") | test("search_item"))) | .data.resultList |= map(select((.data.item.main.clickParam.args.tagname // "") != "广告"))
 # 同城页横幅广告
 ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section url script-response-body https://github.com/ishowshu/qx/raw/refs/heads/main/script/goofish.js
 
